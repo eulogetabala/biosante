@@ -525,9 +525,14 @@ function Row({
 
         <span className="ad-row__who">
           <span className="ad-row__name">{appointment.name}</span>
-          <span className="ad-row__meta">
+          <span className="ad-row__meta" title={appointment.exams || undefined}>
             {appointment.service} · {appointment.laboLabel}
           </span>
+          {appointment.exams && (
+            <span className="ad-row__meta">
+              {appointment.exams.split(';').map((name) => name.trim()).join(', ')}
+            </span>
+          )}
         </span>
 
         <span className="ad-row__slot">

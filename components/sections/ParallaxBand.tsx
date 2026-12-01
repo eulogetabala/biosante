@@ -1,13 +1,13 @@
 import Link from 'next/link'
 import { ArrowRight, FlaskConical } from 'lucide-react'
 
-import { examGroups } from '@/lib/site'
+import { exams, poles } from '@/lib/exams'
 
 const bandImage =
   'https://images.unsplash.com/photo-1562789233-495f52b583dd?auto=format&fit=crop&w=2400&q=88'
 
-/** Nombre total d'analyses, pour les repères. */
-const totalExams = examGroups.reduce((sum, group) => sum + group.items.length, 0)
+/** Pôles d'analyses, hors bilans forfaitaires. */
+const poleCount = poles.filter((pole) => pole.id !== 'bilans').length
 
 type ParallaxBandProps = {
   eyebrow?: string
@@ -62,15 +62,15 @@ export function ParallaxBand({ eyebrow = 'Nos examens', title, text, cta }: Para
         <div className="parallax-item mt-14 grid max-w-2xl grid-cols-3 gap-4 border-t border-white/20 pt-7">
           <div>
             <strong className="block text-2xl font-semibold tracking-[-.04em] text-white sm:text-3xl">
-              {examGroups.length}
+              {poleCount}
             </strong>
             <span className="mt-1.5 block text-xs text-white/60">familles d’examens</span>
           </div>
           <div>
             <strong className="block text-2xl font-semibold tracking-[-.04em] text-white sm:text-3xl">
-              {totalExams}
+              {exams.length}
             </strong>
-            <span className="mt-1.5 block text-xs text-white/60">analyses courantes</span>
+            <span className="mt-1.5 block text-xs text-white/60">examens au catalogue</span>
           </div>
           <div>
             <strong className="block text-2xl font-semibold tracking-[-.04em] text-white sm:text-3xl">

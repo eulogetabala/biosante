@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 
 import { Footer } from '@/components/layout/Footer'
 import { Nav } from '@/components/brand/Nav'
+import { BookingProvider } from '@/components/sections/booking/BookingProvider'
 
 /**
  * Layout du site public.
@@ -16,9 +17,16 @@ import { Nav } from '@/components/brand/Nav'
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <Nav />
-      {children}
-      <Footer />
+      {/*
+        Le fournisseur englobe la navigation et les pages : le bouton
+        « Rendez-vous » du menu et les appels à l'action des pages ouvrent tous
+        la même fenêtre, sans que l'état ait à traverser chaque niveau.
+      */}
+      <BookingProvider>
+        <Nav />
+        {children}
+        <Footer />
+      </BookingProvider>
       {process.env.NODE_ENV === 'production' && <Analytics />}
     </>
   )

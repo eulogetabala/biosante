@@ -1,3 +1,5 @@
+import { EXAM_SEPARATOR, parseExamNames } from '@/lib/exams'
+
 /**
  * Modèle d'une demande de rendez-vous.
  *
@@ -30,6 +32,12 @@ export type Appointment = {
   date: string
   time: string
   message: string
+  /**
+   * Examens cochés par le patient, noms du catalogue séparés par « ; ».
+   * Vide si le patient n'en a choisi aucun (ordonnance à déchiffrer sur place),
+   * et pour les demandes antérieures à l'ajout du champ.
+   */
+  exams: string
   status: AppointmentStatus
   /** Horodatage ISO du dépôt de la demande. */
   createdAt: string
@@ -52,7 +60,7 @@ export type Appointment = {
 /** Ce que le formulaire public transmet, une fois validé. */
 export type NewAppointment = Pick<
   Appointment,
-  'name' | 'phone' | 'email' | 'service' | 'laboId' | 'laboLabel' | 'date' | 'time' | 'message'
+  'name' | 'phone' | 'email' | 'service' | 'laboId' | 'laboLabel' | 'date' | 'time' | 'message' | 'exams'
 >
 
 export const STATUS_META: Record<AppointmentStatus, { label: string; tone: string }> = {
@@ -90,6 +98,7 @@ export function parseAppointment(id: string, data: Record<string, unknown>): App
     date: asString(data.date),
     time: asString(data.time),
     message: asString(data.message),
+    exams: asString(data.exams),
     status: asStatus(data.status),
     // Un `Timestamp` Firestore sérialisé arrive ici sous forme de chaîne ISO.
     createdAt: typeof created === 'string' ? created : asString(data.createdAtIso),
@@ -417,7 +426,7 @@ export function summarize(appointments: Appointment[], days = 14): Overview {
 /* ------------------------------------------------------------------ */
 
 /** Longueurs maximales, pour qu'un envoi malveillant ne gonfle pas la base. */
-const LIMITS = { name: 120, phone: 40, email: 160, message: 2000, text: 160 } as const
+const LIMITS = { name: 120, phone: 40, email: 160, message: 2000, text: 160, exams: 4000 } as const
 
 export type BookingInput = Record<string, unknown>
 
@@ -452,6 +461,10 @@ export function validateBooking(input: BookingInput, options: {
   const date = text(input, 'date', 10)
   const time = text(input, 'time', 5)
   const message = text(input, 'message', LIMITS.message)
+  // Seuls les examens du catalogue sont conservés, sous leur nom officiel.
+  const exams = parseExamNames(text(input, 'exams', LIMITS.exams))
+    .map((exam) => exam.name)
+    .join(EXAM_SEPARATOR)
 
   if (name.length < 2) errors.push('Le nom est trop court.')
 
@@ -493,6 +506,7 @@ export function validateBooking(input: BookingInput, options: {
       date,
       time,
       message,
+      exams,
     },
   }
 }

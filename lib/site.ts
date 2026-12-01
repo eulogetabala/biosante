@@ -113,85 +113,6 @@ export const services: Service[] = [
   },
 ]
 
-export type ExamGroup = {
-  name: string
-  family: string
-  items: string[]
-}
-
-export const examGroups: ExamGroup[] = [
-  {
-    name: 'Hématologie',
-    family: 'Sang',
-    items: [
-      'Numération formule sanguine (NFS)',
-      'Vitesse de sédimentation (VS)',
-      'Groupe sanguin & Rhésus',
-      'Taux de prothrombine (TP / INR)',
-      'Temps de céphaline activé (TCA)',
-      'Réticulocytes, plaquettes',
-    ],
-  },
-  {
-    name: 'Biochimie',
-    family: 'Métabolisme',
-    items: [
-      'Glycémie à jeun',
-      'Bilan lipidique complet',
-      'Créatinine & urée',
-      'Transaminases (ASAT / ALAT)',
-      'Bilirubine totale et conjuguée',
-      'Ionogramme sanguin',
-    ],
-  },
-  {
-    name: 'Immuno-sérologie',
-    family: 'Immunité',
-    items: [
-      'Groupe sanguin étendu',
-      'Sérologie VIH, hépatites B et C',
-      'Widal & Felix (typhoïde)',
-      'Test de grossesse (β-HCG)',
-      'Facteur rhumatoïde',
-      'Recherche d’anticorps irréguliers',
-    ],
-  },
-  {
-    name: 'Microbiologie',
-    family: 'Recherche d’agents',
-    items: [
-      'Examen cytobactériologique des urines (ECBU)',
-      'Goutte épaisse & TDR paludisme',
-      'Coproculture et parasitologie des selles',
-      'Prélèvement vaginal',
-      'Culture avec antibiogramme',
-      'Recherche de BK (bacilloscopie)',
-    ],
-  },
-  {
-    name: 'Hormonologie',
-    family: 'Dosages',
-    items: [
-      'TSH, T3, T4',
-      'FSH, LH, prolactine',
-      'Œstradiol, progestérone',
-      'Testostérone',
-      'Cortisol',
-      'Antigène prostatique spécifique (PSA)',
-    ],
-  },
-  {
-    name: 'Toxicologie',
-    family: 'Substances',
-    items: [
-      'Alcoolémie',
-      'Recherche de drogues (screening)',
-      'Métaux lourds',
-      'Bilan toxicologique professionnel',
-    ],
-  },
-]
-
 /**
  * Créneaux de rendez-vous, groupés par tranche horaire.
  * Le laboratoire accueille 24h/24 : la journée est découpée en quatre plages
@@ -220,6 +141,7 @@ export const navLinks = [
   { href: '/', label: 'Accueil' },
   { href: '/laboratoire', label: 'Le laboratoire' },
   { href: '/services', label: 'Nos services' },
+  { href: '/examens', label: 'Examens & tarifs' },
   { href: '/contact', label: 'Contact' },
 ]
 

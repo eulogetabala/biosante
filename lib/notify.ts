@@ -114,6 +114,10 @@ function confirmationText(appointment: Appointment): string {
     `• Service : ${sanitizeField(appointment.service)}`,
   ]
 
+  if (appointment.exams) {
+    lines.push(`• Examens : ${sanitizeField(appointment.exams.split(';').map((name) => name.trim()).join(', '), 500)}`)
+  }
+
   if (labo) {
     lines.push('', labo.name, labo.address, labo.landmark)
   }

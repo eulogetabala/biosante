@@ -17,6 +17,7 @@ import {
   Zap,
 } from 'lucide-react'
 
+import { HeroWatermark } from '@/components/brand/HeroWatermark'
 import { AppointmentCard } from '@/components/sections/AppointmentCard'
 import { AddressSelect } from '@/components/sections/AddressSelect'
 import { labos, services, site } from '@/lib/site'
@@ -69,6 +70,7 @@ export default function Page() {
           className="hero-image absolute inset-0 size-full object-cover opacity-60"
         />
         <div className="absolute inset-0 bg-[linear-gradient(100deg,rgba(13,52,85,.98)_0%,rgba(13,52,85,.7)_45%,rgba(13,52,85,.08)_100%)]" />
+        <HeroWatermark className="-right-[5%] top-[16%] w-[min(70vw,40rem)]" />
         <div className="dna-line absolute right-[12%] top-[18%] hidden h-64 w-20 rotate-12 border-x-2 border-accent/50 lg:block" />
 
         <div className="relative mx-auto w-full max-w-7xl px-6 pb-12 text-primary-foreground lg:px-8 lg:pb-16">

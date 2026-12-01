@@ -59,7 +59,7 @@ export function LoginForm() {
           type="email"
           name="email"
           autoComplete="username"
-          placeholder="admin@grbiosante.com"
+          placeholder="exemple@domaine.com"
         />
       </label>
 

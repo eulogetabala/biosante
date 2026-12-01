@@ -4,6 +4,7 @@ import { ArrowRight, ClipboardCheck, Clock3, Droplets, Info, Phone, ShieldCheck 
 
 import { PageHero } from '@/components/sections/PageHero'
 import { ParallaxBand } from '@/components/sections/ParallaxBand'
+import { examsOfPole, formatPrice, poles } from '@/lib/exams'
 import { labos, services } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -38,6 +39,9 @@ const prep = [
   },
 ]
 
+/** Nombre d'examens montrés par pôle avant le lien « voir plus ». */
+const PREVIEW = 5
+
 const trust = [
   { icon: ClipboardCheck, text: 'Prélèvement par des techniciens diplômés' },
   { icon: Droplets, text: 'Résultats transmis de façon confidentielle' },
@@ -50,11 +54,11 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Nos services"
         title="Nos examens, par pôle d’expertise."
-        text="La liste ci-dessous regroupe nos analyses les plus demandées. Pour un examen spécifique qui n’apparaît pas, contactez le laboratoire : la plupart des bilans peuvent être organisés sur demande."
+        text="Découvrez nos pôles et un aperçu de nos analyses. Le catalogue complet, avec les tarifs, est sur la page Examens & tarifs."
         image={heroImage}
         imageAlt="Analyses réalisées au laboratoire"
         tags={['6 pôles', 'Analyses spécialisées', 'Sur place à Brazzaville']}
-        cta={{ href: '/contact', label: 'Poser ma question' }}
+        cta={{ href: '/examens', label: 'Voir tous les examens' }}
       />
 
       {/* Pôles */}
@@ -100,15 +104,64 @@ export default function ServicesPage() {
       <ParallaxBand
         eyebrow="Nos examens"
         title="Ce que nous réalisons au quotidien."
-        text="Six familles d’analyses, réalisées sur place à Mpila et à la Cité Flamboyants. Pour un examen qui n’apparaît pas dans cette liste, contactez le laboratoire : la plupart des bilans peuvent être organisés sur demande."
-        cta={{ href: '/contact', label: 'Demander un examen' }}
+        text="Six familles d’analyses et des bilans complets, réalisés sur place à Mpila et à la Cité Flamboyants. Chaque examen peut être ajouté directement à votre demande de rendez-vous."
+        cta={{ href: '/examens', label: 'Catalogue et tarifs' }}
       />
+
+      {/* Aperçu du catalogue, par pôle */}
+      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="eyebrow">02 / Nos examens</p>
+            <h2 className="mt-5 max-w-2xl text-3xl font-semibold leading-[1.02] tracking-[-.05em] sm:text-5xl">
+              Un aperçu, pôle par pôle.
+            </h2>
+          </div>
+          <Link
+            href="/examens"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-primary px-6 py-4 text-[11px] font-bold uppercase tracking-[.13em] text-primary-foreground transition-colors hover:bg-leaf lg:self-auto"
+          >
+            Tous les examens et tarifs <ArrowRight size={15} />
+          </Link>
+        </div>
+
+        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {poles.map((pole) => {
+            const items = examsOfPole(pole.id)
+            return (
+              <div key={pole.id} className="flex flex-col rounded-[1.6rem] border border-border bg-white p-6">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-lg font-semibold tracking-[-.03em]">{pole.name}</h3>
+                  <span className="text-xs font-bold text-muted-foreground">{items.length}</span>
+                </div>
+                <ul className="mt-4 flex-1 divide-y divide-border/70">
+                  {items.slice(0, PREVIEW).map((exam) => (
+                    <li key={exam.id} className="flex items-baseline justify-between gap-4 py-2.5 text-sm">
+                      <span className="min-w-0 truncate">{exam.name}</span>
+                      <span className="shrink-0 text-xs font-semibold tabular-nums text-primary">
+                        {formatPrice(exam.price)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={`/examens#${pole.id}`}
+                  className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-leaf"
+                >
+                  {items.length > PREVIEW ? `Voir les ${items.length} examens` : 'Voir le détail'}
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            )
+          })}
+        </div>
+      </section>
 
       {/* Préparation */}
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-start">
           <div className="lg:sticky lg:top-32">
-            <p className="eyebrow">02 / Bien se préparer</p>
+            <p className="eyebrow">03 / Bien se préparer</p>
             <h2 className="mt-5 max-w-lg text-3xl font-semibold leading-[1.05] tracking-[-.05em] sm:text-5xl">
               Quatre réflexes avant votre prélèvement.
             </h2>

@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
+import { HeroWatermark } from '@/components/brand/HeroWatermark'
+
 type PageHeroProps = {
   eyebrow: string
   title: React.ReactNode
@@ -23,6 +25,7 @@ export function PageHero({ eyebrow, title, text, image, imageAlt, tags, cta }: P
       <img src={image} alt={imageAlt} className="page-hero-image absolute inset-0 size-full object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(9,29,52,.97)_0%,rgba(11,38,68,.86)_42%,rgba(13,52,85,.42)_100%)]" />
       <div className="page-hero-grain absolute inset-0" aria-hidden="true" />
+      <HeroWatermark className="-right-[6%] top-[12%] w-[min(78vw,44rem)]" />
 
       <div className="relative mx-auto flex max-w-7xl flex-col justify-end px-5 pb-14 pt-16 lg:px-8 lg:pb-20 lg:pt-24">
         <p className="page-hero-item text-[11px] font-bold uppercase tracking-[.22em] text-leaf">

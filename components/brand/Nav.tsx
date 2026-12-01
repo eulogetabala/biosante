@@ -6,12 +6,14 @@ import { usePathname } from 'next/navigation'
 import { CalendarDays, Phone } from 'lucide-react'
 
 import { Logo } from '@/components/brand/Logo'
+import { useBooking } from '@/components/sections/booking/BookingProvider'
 import { cn } from '@/lib/utils'
 import { labos, navLinks, site } from '@/lib/site'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const booking = useBooking()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/85 backdrop-blur-xl">
@@ -47,13 +49,14 @@ export function Nav() {
             <Phone size={15} />
             {labos[0].phone}
           </a>
-          <Link
-            href="/contact"
+          <button
+            type="button"
+            onClick={() => booking.open()}
             className="hidden items-center gap-2 rounded-full bg-primary px-5 py-3 text-[11px] font-bold uppercase tracking-[.12em] text-primary-foreground transition-colors hover:bg-leaf sm:inline-flex"
           >
             <CalendarDays size={14} />
             Rendez-vous
-          </Link>
+          </button>
           <button
             type="button"
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -92,14 +95,17 @@ export function Nav() {
               </a>
             ))}
           </div>
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false)
+              booking.open()
+            }}
             className="mt-6 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-[11px] font-bold uppercase tracking-[.12em] text-primary-foreground"
           >
             <CalendarDays size={14} />
             Prendre rendez-vous
-          </Link>
+          </button>
         </div>
       )}
     </header>

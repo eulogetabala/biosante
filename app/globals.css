@@ -80,7 +80,7 @@ a:hover { opacity: .78; }
 .hero-reveal::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 -1px 0 rgba(255,255,255,.14); }
 .hero-image { animation: heroImageReveal 1.8s cubic-bezier(.22,1,.36,1) both; transform-origin: center; border-radius: inherit; }
 .reveal-item { animation: itemReveal .9s cubic-bezier(.22,1,.36,1) both; }
-.hero-reveal > :not(.hero-image):not(.dna-line) { animation: contentReveal 1s cubic-bezier(.22,1,.36,1) both; }
+.hero-reveal > :not(.hero-image):not(.dna-line):not(.hero-watermark) { animation: contentReveal 1s cubic-bezier(.22,1,.36,1) both; }
 .hero-reveal > :nth-child(3) { animation-delay: .16s; }
 .hero-reveal > :nth-child(4) { animation-delay: .28s; }
 .hero-reveal > :nth-child(5) { animation-delay: .4s; }
@@ -283,6 +283,29 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shad
 .modal-summary dd { margin-top: .4rem; font-size: .8125rem; font-weight: 600; color: var(--foreground); }
 .modal-action { margin-top: 1.9rem; width: 100%; border-radius: 9999px; background: var(--primary); padding: 1rem 1.25rem; font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--primary-foreground); transition: background-color .3s ease; }
 .modal-action:hover { background: var(--leaf); }
+/* ------------------------------------------------------------------ */
+/* Fenêtre de prise de rendez-vous (ouverte depuis le menu)           */
+/* ------------------------------------------------------------------ */
+/* Plus haute et plus large que le modal de confirmation : elle porte un
+   formulaire complet, pas un message. La largeur est bornée pour que les deux
+   colonnes de champs restent lisibles, et la hauteur est plafonnée à l'écran
+   avec défilement interne — sans quoi les derniers champs et le bouton
+   d'envoi sortiraient de la fenêtre sur un portable. */
+.booking-popup { position: fixed; left: 50%; top: 50%; z-index: 61; display: flex; width: min(46rem, calc(100vw - 2rem)); max-height: min(88svh, 54rem); translate: -50% -50%; flex-direction: column; overflow: hidden; border-radius: 1.75rem; border: 1px solid color-mix(in oklab, var(--border) 70%, transparent); background: #fff; box-shadow: 0 50px 100px -50px color-mix(in oklab, var(--deep) 70%, transparent); animation: modalRise .42s cubic-bezier(.22,1,.36,1) both; }
+.booking-popup[data-ending-style] { animation: modalDrop .24s cubic-bezier(.4,0,1,1) both; }
+/* L'en-tête ne défile pas ; seul le formulaire défile. Le titre et le rappel
+   restent donc visibles pendant la saisie. */
+.booking-popup__head { flex: none; border-bottom: 1px solid var(--border); padding: 2rem 2rem 1.25rem; }
+.booking-popup__form { overflow-y: auto; padding: 1.35rem 2rem 2rem; }
+/* La confirmation ne défile pas : elle est courte et doit rester centrée. */
+.booking-popup > .text-center { overflow-y: auto; padding: 2.5rem 2rem 2rem; }
+@media (max-width: 640px) {
+  .booking-popup { width: calc(100vw - 1rem); max-height: 92svh; border-radius: 1.4rem; }
+  .booking-popup__head { padding: 1.5rem 1.25rem 1rem; }
+  .booking-popup__form { padding: 1.15rem 1.25rem 1.5rem; }
+  .booking-popup > .text-center { padding: 2rem 1.25rem 1.5rem; }
+}
+
 @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes modalFadeOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modalRise { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -850,3 +873,136 @@ input:focus, select:focus, textarea:focus { border-color: var(--brand); box-shad
 .ad-top__clear svg { width: .7rem; height: .7rem; }
 
 
+
+/* Formulaire de rendez-vous en deux étapes */
+.booking-steps { display: flex; gap: .5rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+.booking-steps li { flex: 1; }
+.booking-steps button { display: flex; width: 100%; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 600; color: var(--muted-foreground); }
+.booking-steps button:not(:disabled):hover { color: var(--primary); }
+.booking-steps button:disabled { cursor: default; }
+.booking-steps__num { display: grid; flex: none; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1px solid var(--border); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.booking-steps [aria-current='step'] button { color: var(--foreground); }
+.booking-steps [aria-current='step'] .booking-steps__num { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.booking-steps [data-done] .booking-steps__num { border-color: var(--leaf); color: var(--leaf); }
+
+.booking-primary { display: inline-flex; width: 100%; align-items: center; justify-content: center; gap: .75rem; border-radius: 999px; background: var(--primary); padding: 1rem 1.5rem; font-size: .8rem; font-weight: 700; color: var(--primary-foreground); transition: background .2s ease; }
+.booking-primary:hover { background: var(--leaf); }
+.booking-primary:disabled { cursor: not-allowed; opacity: .7; }
+.booking-back { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; border: 1px solid var(--border); padding: 1rem 1.4rem; font-size: .8rem; font-weight: 600; color: var(--muted-foreground); transition: color .2s ease, border-color .2s ease; }
+.booking-back:hover { color: var(--primary); border-color: var(--primary); }
+.booking-skip { font-size: .8rem; font-weight: 600; color: var(--muted-foreground); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border); }
+.booking-skip:hover { color: var(--primary); text-decoration-color: currentColor; }
+
+.booking-recap { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; border-radius: 1rem; background: var(--muted); padding: .85rem 1rem; font-size: .8rem; line-height: 1.5; color: var(--muted-foreground); }
+.booking-recap button { display: inline-flex; flex: none; align-items: center; gap: .35rem; font-weight: 600; color: var(--primary); }
+.booking-recap button:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+label.booking-home { flex-direction: row; align-items: center; gap: .75rem; align-self: end; border-radius: 1rem; border: 1px solid var(--border); padding: .7rem 1rem; text-transform: none; letter-spacing: normal; font-size: .85rem; font-weight: 600; cursor: pointer; }
+label.booking-home:has(input:checked) { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 4%, white); }
+label.booking-home input { width: 1.05rem; height: 1.05rem; flex: none; padding: 0; accent-color: var(--primary); }
+
+/* Étape 1 : parcourir et cocher les examens */
+.exam-browser__search { display: flex; flex-direction: row; align-items: center; gap: .5rem; border-radius: 1rem; border: 1px solid var(--border); background: var(--background); padding: 0 .75rem 0 1rem; text-transform: none; letter-spacing: normal; transition: border-color .25s ease, box-shadow .25s ease; }
+.exam-browser__search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brand) 18%, transparent); }
+.exam-browser__search input { border: 0; background: transparent; box-shadow: none !important; flex: 1; min-width: 0; padding-left: .25rem; }
+.exam-browser__search button { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 999px; color: var(--muted-foreground); }
+.exam-browser__search button:hover { background: var(--muted); color: var(--foreground); }
+.exam-browser__tabs { display: flex; gap: .35rem; overflow-x: auto; margin-top: .75rem; padding-bottom: .15rem; scrollbar-width: none; }
+.exam-browser__tab { flex: none; border-radius: 999px; padding: .4rem .8rem; font-size: .75rem; font-weight: 600; color: var(--muted-foreground); transition: background .2s ease, color .2s ease; }
+.exam-browser__tab:hover { color: var(--foreground); }
+.exam-browser__tab[aria-selected='true'] { background: var(--primary); color: var(--primary-foreground); }
+.exam-browser__list { margin-top: .6rem; max-height: 17rem; overflow-y: auto; overscroll-behavior: contain; border-radius: 1rem; border: 1px solid var(--border); padding: .3rem; }
+.exam-check { display: flex; width: 100%; align-items: center; gap: .75rem; border-radius: .7rem; padding: .6rem .65rem; text-align: left; transition: background .15s ease; }
+.exam-check:hover { background: var(--muted); }
+.exam-check:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.exam-check__box { display: grid; flex: none; place-items: center; width: 1.1rem; height: 1.1rem; border-radius: .3rem; border: 1.5px solid color-mix(in oklab, var(--foreground) 28%, transparent); color: var(--primary-foreground); transition: background .15s ease, border-color .15s ease; }
+.exam-check[aria-checked='true'] .exam-check__box { border-color: var(--primary); background: var(--primary); }
+.exam-check__price { flex: none; font-size: .78rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary); }
+.exam-browser__picked { margin-top: .85rem; }
+.exam-chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; background: color-mix(in oklab, var(--brand) 10%, white); color: var(--primary); padding: .3rem .35rem .3rem .75rem; font-size: .75rem; font-weight: 600; }
+.exam-chip button { display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 999px; color: var(--primary); transition: background .2s ease, color .2s ease; }
+.exam-chip button:hover { background: var(--primary); color: var(--primary-foreground); }
+.exam-picker__total { margin-top: .75rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px dashed var(--border); padding-top: .75rem; font-size: .75rem; color: var(--muted-foreground); }
+.exam-picker__total strong { font-size: .95rem; color: var(--primary); font-variant-numeric: tabular-nums; }
+
+/* Catalogue des examens (/examens)
+   Fond clair, teintes pastel par pôle (chroma faible, via --h), une seule
+   couleur forte : le bleu de la marque pour les actions. */
+.tint-dot { background: oklch(0.72 0.09 var(--h)); }
+.tint-ink { color: oklch(0.5 0.08 var(--h)); }
+
+.exams-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background:
+  radial-gradient(60rem 28rem at 85% 10%, color-mix(in oklab, var(--brand-light) 14%, transparent), transparent 70%),
+  radial-gradient(40rem 24rem at 0% 100%, color-mix(in oklab, var(--leaf) 7%, transparent), transparent 70%),
+  var(--background); }
+.exams-hero::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in oklab, var(--primary) 9%, transparent) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(to bottom, black, transparent 85%); pointer-events: none; }
+.exams-hero > * { position: relative; }
+
+.exam-search { display: flex; flex-direction: row; text-transform: none; letter-spacing: normal; align-items: center; gap: .6rem; border-radius: 999px; border: 1px solid var(--border); background: #fff; padding-left: 1.4rem; box-shadow: 0 18px 40px -28px color-mix(in oklab, var(--deep) 45%, transparent); transition: border-color .25s ease, box-shadow .25s ease; }
+.exam-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 4px color-mix(in oklab, var(--brand) 14%, transparent), 0 18px 40px -28px color-mix(in oklab, var(--deep) 45%, transparent); }
+.exam-search input { border: 0; background: transparent; box-shadow: none !important; padding-top: 1.15rem; padding-bottom: 1.15rem; font-size: 1rem; }
+.exam-quick { border-radius: 999px; border: 1px solid var(--border); background: #fff; padding: .3rem .75rem; font-size: .75rem; color: var(--foreground); transition: border-color .2s ease, color .2s ease; }
+.exam-quick:hover { border-color: var(--brand); color: var(--brand); }
+
+/* Portoir d'éprouvettes */
+.exam-rack { display: flex; align-items: flex-end; justify-content: space-between; gap: .5rem; border-radius: 2rem; border: 1px solid var(--border); background: color-mix(in oklab, white 70%, transparent); padding: 1.75rem 1.25rem 1.25rem; backdrop-filter: blur(6px); }
+.exam-tube { display: flex; flex: 1; flex-direction: column; align-items: center; gap: .7rem; min-width: 0; }
+.exam-tube__glass { position: relative; display: flex; width: min(3.1rem, 100%); height: 11.5rem; align-items: flex-end; overflow: hidden; border-radius: .8rem .8rem 999px 999px; border: 1.5px solid oklch(0.86 0.03 var(--h)); border-top-width: 6px; border-top-color: oklch(0.78 0.06 var(--h)); background: #fff; transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+.exam-tube__fill { width: 100%; background: linear-gradient(to top, oklch(0.84 0.07 var(--h)), oklch(0.93 0.04 var(--h))); transition: height .6s cubic-bezier(.22,1,.36,1); }
+.exam-tube__count { position: absolute; inset-inline: 0; bottom: .7rem; text-align: center; font-family: var(--font-display); font-size: .95rem; font-weight: 700; color: oklch(0.38 0.08 var(--h)); }
+.exam-tube__label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--muted-foreground); transition: color .2s ease; }
+.exam-tube:hover .exam-tube__glass { transform: translateY(-6px); box-shadow: 0 16px 28px -18px oklch(0.5 0.08 var(--h)); }
+.exam-tube[aria-pressed='true'] .exam-tube__glass { transform: translateY(-10px); border-color: oklch(0.6 0.09 var(--h)); }
+.exam-tube[aria-pressed='true'] .exam-tube__label { color: oklch(0.45 0.09 var(--h)); }
+
+/* Filtres et sommaire */
+.exam-filter { display: inline-flex; flex: none; align-items: center; gap: .45rem; white-space: nowrap; border-radius: 999px; border: 1px solid var(--border); background: #fff; padding: .5rem .95rem; font-size: .72rem; font-weight: 600; color: var(--muted-foreground); transition: all .2s ease; }
+.exam-filter[aria-pressed='true'] { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.exam-nav { display: flex; align-items: center; gap: .7rem; border-radius: .9rem; padding: .6rem .8rem; text-align: left; font-size: .85rem; color: var(--muted-foreground); transition: background .2s ease, color .2s ease; }
+.exam-nav:hover { color: var(--foreground); background: var(--muted); }
+.exam-nav[aria-pressed='true'] { color: var(--foreground); font-weight: 600; background: oklch(0.965 0.02 var(--h, 250)); }
+.exam-nav__dot { width: .5rem; height: .5rem; flex: none; border-radius: 999px; }
+.exam-nav__count { font-size: .72rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+
+/* Lignes « carte de menu » */
+.exam-line { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent); padding: .95rem 0; transition: background .2s ease; }
+.exam-line__leader { flex: 1; min-width: 1.5rem; translate: 0 -.25rem; border-bottom: 1.5px dotted color-mix(in oklab, var(--foreground) 22%, transparent); }
+.exam-line__price { flex: none; font-size: .88rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary); }
+.exam-line--picked .exam-line__price { color: oklch(0.45 0.09 var(--h)); }
+.exam-toggle { display: grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid var(--border); color: var(--primary); transition: all .2s ease; }
+.exam-toggle:hover { border-color: var(--primary); }
+.exam-toggle[aria-pressed='true'] { border-color: transparent; background: oklch(0.9 0.05 var(--h)); color: oklch(0.38 0.09 var(--h)); }
+
+/* Bilans : des bons d'analyse, papier blanc, découpe en pointillés */
+.bilan-slip { position: relative; display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 1.25rem; background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.bilan-slip--featured { grid-row: span 2; }
+.bilan-slip--picked { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.bilan-slip__head { padding: 1.5rem 1.5rem 0; }
+.bilan-slip__body { flex: 1; padding: 1.25rem 1.5rem 1.5rem; }
+.bilan-slip__list { margin-top: .75rem; column-gap: 1.5rem; font-size: .85rem; color: var(--foreground); }
+.bilan-slip__list li { display: flex; align-items: flex-start; gap: .6rem; break-inside: avoid; padding: .3rem 0; line-height: 1.35; }
+.bilan-box { display: grid; flex: none; place-items: center; width: .95rem; height: .95rem; margin-top: .1rem; border-radius: .25rem; border: 1.5px solid oklch(0.62 0.07 248); color: oklch(0.45 0.1 248); background: oklch(0.97 0.015 248); }
+.bilan-slip__foot { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1.5px dashed var(--border); padding: 1rem 1.5rem 1.15rem; }
+/* Encoches de la découpe, de part et d'autre du pointillé */
+.bilan-slip__foot::before, .bilan-slip__foot::after { content: ''; position: absolute; top: -.8rem; width: 1.6rem; height: 1.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); }
+.bilan-slip__foot::before { left: -.82rem; clip-path: inset(0 0 0 50%); }
+.bilan-slip__foot::after { right: -.82rem; clip-path: inset(0 50% 0 0); }
+.bilan-slip--picked .bilan-slip__foot::before, .bilan-slip--picked .bilan-slip__foot::after { border-color: var(--primary); }
+.bilan-add { display: inline-flex; flex: none; align-items: center; gap: .4rem; border-radius: 999px; border: 1px solid var(--primary); padding: .55rem 1rem; font-size: .8rem; font-weight: 600; color: var(--primary); transition: background .2s ease, color .2s ease; }
+.bilan-add:hover { background: color-mix(in oklab, var(--primary) 6%, white); }
+.bilan-add[aria-pressed='true'] { background: var(--primary); color: var(--primary-foreground); }
+.bilan-add:focus-visible, .exam-toggle:focus-visible, .exam-tube:focus-visible, .exam-nav:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.exam-basket { border: 1px solid var(--border); background: color-mix(in oklab, white 92%, transparent); backdrop-filter: blur(14px); box-shadow: 0 30px 60px -30px color-mix(in oklab, var(--deep) 55%, transparent); animation: modalRise .4s cubic-bezier(.22,1,.36,1) both; }
+
+@media (max-width: 640px) {
+  .exam-rack { gap: .25rem; padding: 1.25rem .75rem 1rem; }
+  .exam-tube__glass { height: 8.5rem; }
+  .exam-tube__label { font-size: .55rem; letter-spacing: .04em; }
+}
+
+/* Logo en filigrane dans les heros */
+.hero-watermark { z-index: 0; height: auto; opacity: .1; animation: watermarkIn 1.6s .3s cubic-bezier(.22,1,.36,1) both; }
+@keyframes watermarkIn { from { opacity: 0; transform: translateX(2rem); } to { opacity: .1; transform: none; } }
+@media (max-width: 640px) { .hero-watermark { opacity: .07; animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-watermark { animation: none; } }
