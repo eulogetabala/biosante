@@ -25,8 +25,6 @@ export type Pole = {
   /** Titre du service correspondant dans `lib/site.ts`, pour pré-remplir le formulaire. */
   service: string | null
   text: string
-  /** Teinte (oklch) du pôle : des couleurs douces, à faible chroma, pour repérer sans saturer. */
-  hue: number
 }
 
 export const poles: Pole[] = [
@@ -35,49 +33,42 @@ export const poles: Pole[] = [
     name: 'Bilans',
     service: null,
     text: 'Des ensembles d’analyses regroupées, à un tarif forfaitaire.',
-    hue: 245,
   },
   {
     id: 'hematologie',
     name: 'Hématologie',
     service: 'Hématologie',
     text: 'Le sang, ses cellules, sa coagulation.',
-    hue: 15,
   },
   {
     id: 'biochimie',
     name: 'Biochimie & Biologie moléculaire',
     service: 'Biochimie & Biologie moléculaire',
     text: 'Métabolisme, organes, marqueurs et charges virales.',
-    hue: 75,
   },
   {
     id: 'immuno',
     name: 'Immuno-sérologie',
     service: 'Immuno-sérologie',
     text: 'Dépistages, hépatites, sérologies infectieuses.',
-    hue: 300,
   },
   {
     id: 'microbio',
     name: 'Microbiologie',
     service: 'Microbiologie',
     text: 'Cultures, antibiogrammes, parasitologie, paludisme.',
-    hue: 150,
   },
   {
     id: 'hormono',
     name: 'Hormonologie',
     service: 'Hormonologie',
     text: 'Thyroïde, fertilité, grossesse et surrénales.',
-    hue: 200,
   },
   {
     id: 'toxico',
     name: 'Toxicologie',
     service: 'Toxicologie',
     text: 'Recherche de drogues et de substances toxiques.',
-    hue: 45,
   },
 ]
 
@@ -305,6 +296,22 @@ export const exams: Exam[] = [
 
   /* Toxicologie ----------------------------------------------------- */
   e('drogues', 'toxico', 'Recherche de drogues et toxiques', 25000, 'Dépistage toxicologique'),
+]
+
+/** Les examens les plus demandés, proposés avant toute recherche (page /examens et formulaire). */
+export const frequentExamIds = [
+  'nfs',
+  'glycemie',
+  'tdr-palu',
+  'gerh',
+  'widal',
+  'ecbu-atb',
+  'ag-hbs',
+  'srv',
+  'bhcg-plasma',
+  'crp',
+  'bilan-prenatal',
+  'bilan-lipidique',
 ]
 
 export const examById = new Map(exams.map((exam) => [exam.id, exam]))

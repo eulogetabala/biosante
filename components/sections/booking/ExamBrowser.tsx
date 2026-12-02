@@ -3,23 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Check, Search, X } from 'lucide-react'
 
-import { examById, exams, formatPrice, matchesQuery, poles, type Exam, type PoleId } from '@/lib/exams'
-
-/** Onglet « Fréquents » : les demandes les plus courantes, pour démarrer sans chercher. */
-const FREQUENT = [
-  'nfs',
-  'glycemie',
-  'tdr-palu',
-  'gerh',
-  'widal',
-  'ecbu-atb',
-  'ag-hbs',
-  'srv',
-  'bhcg-plasma',
-  'crp',
-  'bilan-prenatal',
-  'bilan-lipidique',
-]
+import { examById, exams, formatPrice, frequentExamIds, matchesQuery, poles, type Exam, type PoleId } from '@/lib/exams'
 
 type Tab = 'frequent' | PoleId
 
@@ -58,7 +42,7 @@ export function ExamBrowser({ selected, onToggle: toggle }: Props) {
 
   const list = useMemo<Exam[]>(() => {
     if (searching) return exams.filter((exam) => matchesQuery(exam, query))
-    if (tab === 'frequent') return FREQUENT.map((id) => examById.get(id)).filter((exam): exam is Exam => !!exam)
+    if (tab === 'frequent') return frequentExamIds.map((id) => examById.get(id)).filter((exam): exam is Exam => !!exam)
     return exams.filter((exam) => exam.pole === tab)
   }, [query, searching, tab])
 

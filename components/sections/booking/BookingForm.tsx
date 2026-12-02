@@ -134,6 +134,16 @@ export function BookingForm({ className, onResult, onDismiss, preset, onPresetAp
     formData.forEach((value, key) => {
       if (typeof value === 'string') body.append(key, value)
     })
+    // Objet de l'email d'alerte envoyé par Netlify à contact@grbiosante.com :
+    // Netlify l'utilise tel quel quand le formulaire a un champ `subject`. On y
+    // met de quoi trier la boîte sans ouvrir le message.
+    const slot = captured.date ? `${captured.date}${captured.time ? ` à ${captured.time}` : ''}` : ''
+    body.set(
+      'subject',
+      ['Rendez-vous', String(formData.get('name') ?? '').trim(), captured.labo, slot]
+        .filter(Boolean)
+        .join(' · '),
+    )
 
     try {
       const response = await fetch(NETLIFY_ENDPOINT, {
